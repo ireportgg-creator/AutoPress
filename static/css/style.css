@@ -1,0 +1,160 @@
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  margin: 0;
+  background: #f5f6f8;
+  color: #222;
+}
+header {
+  background: #1f3a5f;
+  color: white;
+  padding: 16px 24px;
+}
+header h1 { margin: 0; font-size: 20px; }
+nav {
+  background: #2c4f7c;
+  padding: 8px 24px;
+}
+nav a {
+  color: white;
+  margin-right: 16px;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { text-decoration: underline; }
+main {
+  padding: 24px;
+  max-width: 900px;
+}
+main h2 { margin-top: 0; }
+ul { line-height: 1.8; }
+code {
+  background: #eee;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ---------- 공통 컴포넌트 ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.filters .chip {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-right: 6px;
+  border: 1px solid #ccd;
+  border-radius: 16px;
+  background: white;
+  color: #333;
+  text-decoration: none;
+  font-size: 13px;
+}
+.filters .chip.active {
+  background: #1f3a5f;
+  color: white;
+  border-color: #1f3a5f;
+}
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: white;
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn.primary { background: #1f3a5f; color: white; border-color: #1f3a5f; }
+.btn.danger  { background: #c0392b; color: white; border-color: #c0392b; }
+
+/* ---------- 테이블 ---------- */
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+table.grid th, table.grid td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 14px;
+}
+table.grid th {
+  background: #f0f2f6;
+  font-weight: 600;
+}
+table.grid tbody tr { cursor: pointer; }
+table.grid tbody tr:hover { background: #f7f9fc; }
+table.grid td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.grid .empty { text-align: center; color: #888; padding: 24px; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: #eee;
+  color: #333;
+}
+.badge.수주확정 { background: #d4edda; color: #155724; }
+.badge.미확정   { background: #fff3cd; color: #856404; }
+.badge.취소     { background: #f8d7da; color: #721c24; }
+
+/* ---------- 폼 ---------- */
+.form {
+  background: white;
+  padding: 24px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  max-width: 720px;
+}
+.form .row { margin-bottom: 16px; }
+.form .row.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+.form input[type=text],
+.form input[type=number],
+.form input[type=date],
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.form .hint { color: #1f6feb; font-size: 12px; }
+.form .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* ---------- 안내 박스 ---------- */
+.notice {
+  background: white;
+  border-left: 4px solid #f0a000;
+  padding: 24px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  max-width: 600px;
+}
+.notice h2 { margin-top: 0; }
+.notice .actions { margin-top: 20px; display: flex; gap: 8px; }
+

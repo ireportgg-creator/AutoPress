@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>{% if 견적 %}견적 #{{ '%05d' % 견적.id }}{% else %}새 견적 등록{% endif %} — AutoPress</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><h1>AutoPress — 견적 {% if 견적 %}수정{% else %}등록{% endif %}</h1></header>
+  <nav>
+    <a href="{{ url_for('index') }}">홈</a>
+    <a href="{{ url_for('견적.list_견적') }}">견적 목록</a>
+  </nav>
+
+  <main>
+    <form method="post" class="form">
+      <div class="row">
+        <label>거래처 *</label>
+        <select name="거래처id" id="거래처id" required>
+          <option value="">-- 선택 --</option>
+          {% for c in 거래처목록 %}
+            <option value="{{ c.id }}"
+              data-할인율="{{ c.할인율 or 0 }}"
+              {% if 견적 and 견적.거래처id == c.id %}selected{% endif %}>
+              {{ c.상호 }} (할인율 {{ c.할인율 or 0 }}%)
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row">
+        <label>인쇄물종류</label>
+        <select name="인쇄물종류id">
+          <option value="">-- 선택 --</option>
+          {% for t in 인쇄물종류목록 %}
+            <option value="{{ t.id }}"
+              {% if 견적 and 견적.인쇄물종류id == t.id %}selected{% endif %}>
+              [{{ t.대분류 }}] {{ t.세부종류 }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row">
+        <label>인쇄물명</label>
+        <input type="text" name="인쇄물명" value="{{ 견적.인쇄물명 or '' if 견적 else '' }}" placeholder="예) 길원여고 요람">
+      </div>
+
+      <div class="row two">
+        <div>
+          <label>수량</label>
+          <input type="number" name="수량" min="0" value="{{ 견적.수량 or '' if 견적 else '' }}">
+        </div>
+        <div>
+          <label>견적금액 (원)</label>
+          <input type="number" step="1" name="견적금액" id="견적금액"
+                 value="{{ '%.0f' % 견적.견적금액 if 견적 and 견적.견적금액 else '' }}">
+          <small id="할인안내" class="hint"></small>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div>
+          <label>견적일</label>
+          <input type="date" name="견적일"
+                 value="{{ 견적.견적일.isoformat() if 견적 and 견적.견적일 else 오늘 }}">
+        </div>
+        <div>
+          <label>유효기간</label>
+          <input type="date" name="유효기간"
+                 value="{{ 견적.유효기간.isoformat() if 견적 and 견적.유효기간 else '' }}">
+        </div>
+      </div>
+
+      <div class="row two">
+        <div>
+          <label>담당자</label>
+          <input type="text" name="담당자" value="{{ 견적.담당자 or '' if 견적 else '' }}">
+        </div>
+        <div>
+          <label>수주여부</label>
+          <select name="수주여부">
+            {% for s in ['미확정', '수주확정', '취소'] %}
+              <option value="{{ s }}"
+                {% if 견적 and 견적.수주여부 == s %}selected
+                {% elif not 견적 and s == '미확정' %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>파일경로</label>
+        <input type="text" name="파일경로" value="{{ 견적.파일경로 or '' if 견적 else '' }}" placeholder="수주확정 시 견적서 파일 경로">
+      </div>
+
+      <div class="row">
+        <label>비고</label>
+        <textarea name="비고" rows="3">{{ 견적.비고 or '' if 견적 else '' }}</textarea>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="{{ url_for('견적.list_견적') }}">취소</a>
+        {% if 견적 %}
+          <a class="btn" target="_blank"
+             href="{{ url_for('견적.print_견적', quote_id=견적.id) }}">견적서 출력</a>
+          <button type="button" class="btn danger"
+            onclick="if(confirm('이 견적을 삭제하시겠습니까?')) document.getElementById('delete-form').submit();">
+            삭제
+          </button>
+        {% endif %}
+        <button type="submit" class="btn primary">저장</button>
+      </div>
+    </form>
+
+    {% if 견적 %}
+      <form id="delete-form" method="post" action="{{ url_for('견적.delete_견적', quote_id=견적.id) }}" style="display:none"></form>
+    {% endif %}
+  </main>
+
+  <script>
+    // 거래처 할인율 자동 반영
+    const 거래처sel = document.getElementById('거래처id');
+    const 금액input = document.getElementById('견적금액');
+    const 안내 = document.getElementById('할인안내');
+    let 원금액 = null;
+
+    function 할인적용() {
+      const opt = 거래처sel.options[거래처sel.selectedIndex];
+      const 할인율 = parseFloat(opt?.dataset?.할인율 || 0);
+      if (!금액input.value) { 안내.textContent = ''; return; }
+      if (원금액 === null) 원금액 = parseFloat(금액input.value);
+      if (할인율 > 0 && 원금액) {
+        const 할인후 = Math.round(원금액 * (1 - 할인율 / 100));
+        금액input.value = 할인후;
+        안내.textContent = `원금액 ${원금액.toLocaleString()}원 · 할인율 ${할인율}% 적용 → ${할인후.toLocaleString()}원`;
+      } else {
+        안내.textContent = '';
+      }
+    }
+
+    금액input.addEventListener('input', () => { 원금액 = parseFloat(금액input.value); 안내.textContent = ''; });
+    거래처sel.addEventListener('change', 할인적용);
+  </script>
+</body>
+</html>

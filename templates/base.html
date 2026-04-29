@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>AutoPress</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>AutoPress — 가상 인쇄소 관리 시스템</h1>
+  </header>
+
+  <nav>
+    <a href="#">거래처</a>
+    <a href="#">견적</a>
+    <a href="#">작업</a>
+    <a href="#">용지</a>
+    <a href="#">후가공</a>
+    <a href="#">납품</a>
+    <a href="#">정산</a>
+  </nav>
+
+  <main>
+    <h2>현재 데이터 현황</h2>
+    <ul>
+      {% for k, v in stats.items() %}
+        <li><b>{{ k }}</b>: {{ v }}건</li>
+      {% endfor %}
+    </ul>
+    <p>API 상태 확인: <code>/api/health</code></p>
+  </main>
+</body>
+</html>

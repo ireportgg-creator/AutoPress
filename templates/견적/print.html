@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>견적서 #{{ '%05d' % 견적.id }} — AutoPress</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/print.css') }}">
+</head>
+<body class="print-body">
+
+  <!-- 화면 전용 상단 툴바 -->
+  <div class="no-print print-toolbar">
+    <a class="btn" href="{{ url_for('견적.detail_견적', quote_id=견적.id) }}">← 견적 상세로</a>
+    <a class="btn" href="{{ url_for('견적.list_견적') }}">견적 목록</a>
+    <button class="btn primary" onclick="window.print()">인쇄 / PDF 저장</button>
+  </div>
+
+  <!-- 견적서 본문 -->
+  <article class="quote-paper">
+    <h1 class="quote-title">견 적 서</h1>
+
+    <table class="meta">
+      <tr>
+        <th>견적번호</th>
+        <td>Q-{{ '%05d' % 견적.id }}</td>
+        <th>견적일</th>
+        <td>{{ 견적.견적일 or '-' }}</td>
+      </tr>
+      <tr>
+        <th>담당자</th>
+        <td>{{ 견적.담당자 or '-' }}</td>
+        <th>유효기간</th>
+        <td>{{ 견적.유효기간 or '-' }}</td>
+      </tr>
+    </table>
+
+    <section class="party">
+      <div class="party-box">
+        <h3>공급받는자 (거래처)</h3>
+        {% if 거래처 %}
+          <table>
+            <tr><th>상호</th><td>{{ 거래처.상호 }}</td></tr>
+            <tr><th>대표자</th><td>{{ 거래처.대표자 or '-' }}</td></tr>
+            <tr><th>담당자</th><td>{{ 거래처.담당자명 or '-' }}</td></tr>
+            <tr><th>연락처</th><td>{{ 거래처.담당자연락처 or 거래처.대표번호 or '-' }}</td></tr>
+          </table>
+        {% else %}
+          <p>-</p>
+        {% endif %}
+      </div>
+
+      <div class="party-box">
+        <h3>공급자</h3>
+        <table>
+          <tr><th>상호</th><td>{{ 회사.상호 }}</td></tr>
+          <tr><th>주소</th><td>{{ 회사.주소 }}</td></tr>
+          <tr><th>전화</th><td>{{ 회사.전화 }}</td></tr>
+          <tr><th>이메일</th><td>{{ 회사.이메일 }}</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <h3 class="section-title">견적 내역</h3>
+    <table class="items">
+      <thead>
+        <tr>
+          <th>품명</th>
+          <th>인쇄물 종류</th>
+          <th>수량</th>
+          <th>단가</th>
+          <th>금액</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ 견적.인쇄물명 or '-' }}</td>
+          <td>
+            {% if 인쇄물종류 %}
+              [{{ 인쇄물종류.대분류 }}] {{ 인쇄물종류.세부종류 }}
+            {% else %}-{% endif %}
+          </td>
+          <td class="num">{{ '{:,}'.format(견적.수량) if 견적.수량 else '-' }}</td>
+          <td class="num">
+            {% if 견적.수량 and 공급가 %}
+              {{ '{:,.0f}'.format(공급가 / 견적.수량) }}
+            {% else %}-{% endif %}
+          </td>
+          <td class="num">{{ '{:,.0f}'.format(공급가) }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="totals">
+      {% if 할인율 and 할인율 > 0 %}
+        <tr>
+          <th>정상 금액</th>
+          <td class="num">{{ '{:,.0f}'.format(원금액) }} 원</td>
+        </tr>
+        <tr class="discount">
+          <th>할인 ({{ 할인율 }}%)</th>
+          <td class="num">- {{ '{:,.0f}'.format(할인금액) }} 원</td>
+        </tr>
+      {% endif %}
+      <tr>
+        <th>공급가액</th>
+        <td class="num">{{ '{:,.0f}'.format(공급가) }} 원</td>
+      </tr>
+      <tr>
+        <th>부가세 (10%)</th>
+        <td class="num">{{ '{:,.0f}'.format(부가세) }} 원</td>
+      </tr>
+      <tr class="grand">
+        <th>합계 금액</th>
+        <td class="num">{{ '{:,.0f}'.format(합계) }} 원</td>
+      </tr>
+    </table>
+
+    {% if 견적.비고 %}
+      <section class="memo">
+        <h3 class="section-title">비고</h3>
+        <p>{{ 견적.비고 }}</p>
+      </section>
+    {% endif %}
+
+    <footer class="quote-footer">
+      <p>본 견적서는 견적일로부터 유효기간까지 유효합니다.</p>
+      <div class="company-line">
+        <strong>{{ 회사.상호 }}</strong>
+        &nbsp;|&nbsp; {{ 회사.주소 }}
+        &nbsp;|&nbsp; TEL {{ 회사.전화 }}
+        &nbsp;|&nbsp; {{ 회사.이메일 }}
+      </div>
+    </footer>
+  </article>
+
+</body>
+</html>

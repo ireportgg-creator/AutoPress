@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>거래처 없음 — AutoPress</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><h1>AutoPress — 견적 등록</h1></header>
+  <nav>
+    <a href="{{ url_for('index') }}">홈</a>
+    <a href="{{ url_for('견적.list_견적') }}">견적 목록</a>
+  </nav>
+
+  <main>
+    <div class="notice">
+      <h2>먼저 거래처를 등록해 주세요</h2>
+      <p>견적을 등록하려면 활성 상태의 거래처가 최소 1곳 필요합니다.</p>
+      <p>거래처 모듈에서 거래처를 먼저 등록한 뒤 다시 시도해 주세요.</p>
+      <div class="actions">
+        <a class="btn" href="{{ url_for('견적.list_견적') }}">견적 목록으로</a>
+        <a class="btn primary" href="#">거래처 등록하러 가기</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

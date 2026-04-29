@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>견적 목록 — AutoPress</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header><h1>AutoPress — 견적 관리</h1></header>
+  <nav>
+    <a href="{{ url_for('index') }}">홈</a>
+    <a href="{{ url_for('견적.list_견적') }}">견적</a>
+  </nav>
+
+  <main>
+    <div class="toolbar">
+      <div class="filters">
+        {% for f in ['전체', '수주확정', '미확정', '취소'] %}
+          <a href="{{ url_for('견적.list_견적', 수주여부=f) }}"
+             class="chip {% if 현재필터 == f %}active{% endif %}">{{ f }}</a>
+        {% endfor %}
+      </div>
+      <a class="btn primary" href="{{ url_for('견적.create_견적') }}">+ 새 견적 등록</a>
+    </div>
+
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>견적번호</th>
+          <th>거래처</th>
+          <th>인쇄물명</th>
+          <th>수량</th>
+          <th>견적금액</th>
+          <th>견적일</th>
+          <th>수주여부</th>
+          <th>출력</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for q in 견적목록 %}
+        <tr onclick="location.href='{{ url_for('견적.detail_견적', quote_id=q.id) }}'">
+          <td>#{{ '%05d' % q.id }}</td>
+          <td>{{ 거래처맵.get(q.거래처id, '-') }}</td>
+          <td>{{ q.인쇄물명 or '-' }}</td>
+          <td class="num">{{ '{:,}'.format(q.수량) if q.수량 else '-' }}</td>
+          <td class="num">{{ '{:,.0f}'.format(q.견적금액) if q.견적금액 else '-' }}</td>
+          <td>{{ q.견적일 or '-' }}</td>
+          <td><span class="badge {{ q.수주여부 }}">{{ q.수주여부 }}</span></td>
+          <td onclick="event.stopPropagation()">
+            <a class="btn" target="_blank"
+               href="{{ url_for('견적.print_견적', quote_id=q.id) }}">견적서</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="empty">등록된 견적이 없습니다.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

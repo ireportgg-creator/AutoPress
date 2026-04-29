@@ -1,0 +1,198 @@
+/* ============================================
+   견적서 출력 전용 스타일
+   ============================================ */
+
+.print-body {
+  background: #e5e7eb;
+  margin: 0;
+  padding: 24px 0;
+}
+
+.print-toolbar {
+  max-width: 800px;
+  margin: 0 auto 16px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* 견적서 용지 (A4 느낌) */
+.quote-paper {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 48px 56px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  color: #222;
+  font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.quote-title {
+  text-align: center;
+  font-size: 32px;
+  letter-spacing: 16px;
+  font-weight: 700;
+  margin: 0 0 32px 0;
+  padding-bottom: 16px;
+  border-bottom: 3px double #333;
+}
+
+/* 상단 메타 */
+.quote-paper table.meta {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+.quote-paper table.meta th,
+.quote-paper table.meta td {
+  border: 1px solid #333;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 13px;
+}
+.quote-paper table.meta th {
+  background: #f2f2f2;
+  width: 15%;
+  font-weight: 600;
+}
+
+/* 공급자/공급받는자 */
+.party {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.party-box h3 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  color: #1f3a5f;
+}
+.party-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.party-box th,
+.party-box td {
+  border: 1px solid #333;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 12px;
+}
+.party-box th {
+  background: #f2f2f2;
+  width: 30%;
+  font-weight: 600;
+}
+
+.section-title {
+  margin: 24px 0 8px 0;
+  font-size: 14px;
+  color: #1f3a5f;
+  border-left: 4px solid #1f3a5f;
+  padding-left: 8px;
+}
+
+/* 품목 */
+.quote-paper table.items {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.quote-paper table.items th,
+.quote-paper table.items td {
+  border: 1px solid #333;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.quote-paper table.items thead th {
+  background: #1f3a5f;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+}
+.quote-paper table.items td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 합계 */
+.quote-paper table.totals {
+  width: 50%;
+  margin-left: auto;
+  border-collapse: collapse;
+  margin-bottom: 28px;
+}
+.quote-paper table.totals th,
+.quote-paper table.totals td {
+  border: 1px solid #333;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.quote-paper table.totals th {
+  background: #f2f2f2;
+  text-align: left;
+  width: 50%;
+}
+.quote-paper table.totals td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.quote-paper table.totals tr.discount td { color: #c0392b; }
+.quote-paper table.totals tr.grand th,
+.quote-paper table.totals tr.grand td {
+  background: #1f3a5f;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.memo p {
+  border: 1px solid #bbb;
+  padding: 12px;
+  background: #fafafa;
+  white-space: pre-wrap;
+}
+
+.quote-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid #333;
+  text-align: center;
+  font-size: 11px;
+  color: #555;
+}
+.quote-footer .company-line {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #333;
+}
+
+/* ============================================
+   인쇄 전용
+   ============================================ */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body.print-body {
+    background: white;
+    padding: 0;
+  }
+  .no-print,
+  header,
+  nav {
+    display: none !important;
+  }
+  .quote-paper {
+    max-width: 100%;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+  a { color: inherit; text-decoration: none; }
+}
